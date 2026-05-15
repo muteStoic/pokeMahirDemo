@@ -1,0 +1,80 @@
+<div class="layout-container">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo-section">
+        <button class="sidebar-toggle" (click)="toggleSidebar()" aria-label="Toggle sidebar">
+          <span class="hamburger-icon">☰</span>
+        </button>
+        <a routerLink="/" class="logo">
+          <img src="assets/pokemon-logo.svg" alt="Pokémon API" class="logo-image" />
+          <span class="logo-text">PokéAPI</span>
+        </a>
+      </div>
+
+      <nav class="header-nav">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          Home
+        </a>
+        <a routerLink="/pokemon" routerLinkActive="active">
+          Pokémon
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Additional header actions can go here -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.open]="sidebarOpen()">
+    <nav class="sidebar-nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeSidebar()">
+        Home
+      </a>
+      <a routerLink="/pokemon" routerLinkActive="active" (click)="closeSidebar()">
+        Browse Pokémon
+      </a>
+      <a routerLink="/search" routerLinkActive="active" (click)="closeSidebar()">
+        Search
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Overlay for mobile -->
+  <div class="sidebar-overlay" [class.open]="sidebarOpen()" (click)="closeSidebar()"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <ng-content></ng-content>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About</h3>
+        <p>PokéAPI Demo - A modern web application for exploring Pokémon data.</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Links</h3>
+        <ul>
+          <li><a href="https://pokeapi.co" target="_blank" rel="noopener noreferrer">PokeAPI</a></li>
+          <li><a href="https://angular.io" target="_blank" rel="noopener noreferrer">Angular</a></li>
+          <li><a routerLink="/privacy">Privacy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <p>Built with Angular & Express.js</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 PokéAPI Demo. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
