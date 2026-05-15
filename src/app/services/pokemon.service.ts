@@ -173,7 +173,7 @@ export class PokemonService {
   private addToCache(key: string, pokemon: Pokemon): void {
     if (this.pokemonCache.size >= this.cacheSize) {
       // Remove first (oldest) entry
-      const firstKey = this.pokemonCache.keys().next().value;
+      const firstKey = this.pokemonCache.keys().next().value as string;
       this.pokemonCache.delete(firstKey);
     }
     this.pokemonCache.set(key, pokemon);
